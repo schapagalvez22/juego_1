@@ -8,6 +8,7 @@ const contador = document.getElementById('contador');
 const historial = document.getElementById('historial');
 const btnReiniciar = document.getElementById('btnReiniciar');
 const tarjeta = document.getElementById('game-card');
+const alien = document.getElementById('alien');
 
 // --- Variables del juego ---
 let numeroSecreto = Math.floor(Math.random() * 100) + 1;
@@ -27,13 +28,22 @@ function obtenerPista(intento, secreto) {
   let diferencia = Math.abs(intento - secreto);
 
   if (diferencia <= 5) {
-    return '🔥 ¡Muy cerca!';
+    return '🔥 ¡Uy, casi me quemas!';
   } else if (diferencia <= 15) {
-    return '♨️ Caliente';
+    return '☀️ Caliente, deja de espiar';
   } else if (diferencia <= 30) {
-    return '🌤️ Tibio';
+    return '🌙 Tibio, como sopa lunar';
   } else {
-    return '❄️ Frío';
+    return '🧊 ¡Congelado, jajaja!';
+  }
+}
+
+// --- Al ganar: el platillo deja al alien y baila (a veces guiña el ojo) ---
+function mostrarAlien() {
+  if (Math.random() < 0.5) {
+    alien.className = 'alien-baila';
+  } else {
+    alien.className = 'alien-baila alien-guina';
   }
 }
 
@@ -43,7 +53,7 @@ function verificarIntento() {
 
   // Validar entrada
   if (isNaN(valor) || valor < 1 || valor > 100) {
-    mostrarMensaje('⚠️ Ingresa un número del 1 al 100', 'orange');
+    mostrarMensaje('🙄 ¡Del 1 al 100, genio terrícola!', colorAviso);
     return;
   }
 
@@ -57,18 +67,19 @@ function verificarIntento() {
 
   // Comparar con el número secreto
   if (valor === numeroSecreto) {
-    mostrarMensaje('🎉 ¡Correcto! Era el ' + numeroSecreto, '#00ff88');
+    mostrarMensaje('🎉 ¡Era el ' + numeroSecreto + '! ¿Hiciste trampa, verdad?', colorCorrecto);
     btnAdivinar.disabled = true;
     btnReiniciar.style.display = 'inline-block';
     // Celebración visual: la tarjeta brilla verde
-    tarjeta.style.borderColor = '#00ff88';
-    tarjeta.style.boxShadow = '0 0 40px rgba(0, 255, 136, 0.3)';
+    tarjeta.style.borderColor = bordeGanar;
+    tarjeta.style.boxShadow = sombraGanar;
+    mostrarAlien();
   } else if (valor > numeroSecreto) {
     let pista = obtenerPista(valor, numeroSecreto);
-    mostrarMensaje('📈 Muy alto. ' + pista, '#ff6b6b');
+    mostrarMensaje('🚀 ¡Te pasaste, cohete loco! ' + pista, colorMuyAlto);
   } else {
     let pista = obtenerPista(valor, numeroSecreto);
-    mostrarMensaje('📉 Muy bajo. ' + pista, '#4ecdc4');
+    mostrarMensaje('🐌 ¡Te quedaste corto, caracol espacial! ' + pista, colorMuyBajo);
   }
 
   // Limpiar input y enfocar
@@ -84,7 +95,7 @@ function reiniciarJuego() {
 
   contador.textContent = 'Intentos: 0';
   historial.textContent = 'Historial: ';
-  mostrarMensaje('🎯 ¡Nuevo juego! Adivina el número...', '#e94560');
+  mostrarMensaje('😜 ¡Otro número escondido! ¿Listo para fallar?', colorBienvenida);
 
   btnAdivinar.disabled = false;
   btnReiniciar.style.display = 'none';
@@ -92,8 +103,9 @@ function reiniciarJuego() {
   inputIntento.focus();
 
   // Resetear celebración visual
-  tarjeta.style.borderColor = 'rgba(233, 69, 96, 0.3)';
-  tarjeta.style.boxShadow = '0 8px 32px rgba(0, 0, 0, 0.4)';
+  tarjeta.style.borderColor = bordeNormal;
+  tarjeta.style.boxShadow = sombraNormal;
+  alien.className = '';
 
   console.log('(DEBUG) Nuevo número secreto:', numeroSecreto);
 }
@@ -110,4 +122,4 @@ inputIntento.addEventListener('keypress', function(evento) {
 });
 
 // --- Mensaje inicial ---
-mostrarMensaje('¡Bienvenido al juego!', '#e94560');
+mostrarMensaje('👽 ¡Hola, terrícola! ¿Vienes a perder?', colorBienvenida);

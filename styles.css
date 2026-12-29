@@ -1,61 +1,83 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
-  font-family: 'Segoe UI', Arial, sans-serif;
+  font-family: 'Bangers', Impact, sans-serif;
+  letter-spacing: 1px;
   min-height: 100vh;
   display: flex;
   justify-content: center;
-  align-items: center;
-  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
-  color: #eee;
-  padding: 20px;
+  align-items: stretch;
+  background: #1B1035;
+  color: #F4EEFF;
+  padding: 0;
 }
 
+/* La "tarjeta" ahora es toda la página */
 .game-card {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(233, 69, 96, 0.3);
-  border-radius: 20px;
-  padding: 40px 30px;
-  max-width: 420px;
+  background: #1B1035;
+  border: 8px solid #1B1035;
+  border-radius: 0;
+  padding: 32px 40px;
+  max-width: none;
   width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  box-shadow: inset 0 0 0 rgba(124, 255, 79, 0);
   transition: border-color 0.5s, box-shadow 0.5s;
 }
 
+/* Ningún elemento puede ser más ancho que la página */
+.game-card > * {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
 h1 {
-  color: #e94560;
-  font-size: 1.8rem;
-  margin-bottom: 8px;
+  color: #7CFF4F;
+  font-size: 2.5rem;
+  font-weight: 400;
+  margin-bottom: 4px;
 }
 
 .subtitle {
-  color: #aaa;
+  color: #D2C2F5;
+  font-size: 1.3rem;
   margin-bottom: 24px;
 }
 
 .controls {
   display: flex;
-  gap: 10px;
+  gap: 16px;
   justify-content: center;
-  margin-bottom: 20px;
+  margin-bottom: 16px;
+}
+
+/* button e input no heredan la fuente solos */
+button,
+input {
+  font-family: inherit;
+  letter-spacing: inherit;
 }
 
 input {
   padding: 12px;
-  font-size: 18px;
-  width: 100px;
+  font-size: 28px;
+  width: 140px;
   text-align: center;
-  border: 2px solid rgba(233, 69, 96, 0.4);
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.05);
-  color: #eee;
+  border: 4px solid #FF4FA3;
+  border-radius: 16px;
+  background: #2E1C58;
+  color: #F4EEFF;
   outline: none;
   transition: border-color 0.3s, box-shadow 0.3s;
 }
+input::placeholder { color: #D2C2F5; }
 input:focus {
-  border-color: #e94560;
-  box-shadow: 0 0 12px rgba(233, 69, 96, 0.3);
+  border-color: #7CFF4F;
+  box-shadow: 0 0 0 4px rgba(124, 255, 79, 0.35);
 }
 /* Ocultar flechas del input numérico */
 input::-webkit-inner-spin-button,
@@ -63,47 +85,197 @@ input::-webkit-outer-spin-button { -webkit-appearance: none; }
 input[type=number] { -moz-appearance: textfield; }
 
 button {
-  padding: 12px 24px;
-  font-size: 18px;
-  background-color: #e94560;
-  color: white;
+  padding: 12px 32px;
+  font-size: 28px;
+  background-color: #7CFF4F;
+  color: #1B1035;
   border: none;
-  border-radius: 12px;
+  border-radius: 16px;
+  box-shadow: 0 6px 0 #3C9A1E;
   cursor: pointer;
   transition: transform 0.2s, background-color 0.3s;
 }
 button:hover {
-  background-color: #d63d56;
+  background-color: #A4FF85;
   transform: translateY(-2px);
 }
-button:active { transform: translateY(1px); }
+button:active { transform: translateY(4px); }
+button:focus-visible { outline: 4px solid #F4EEFF; outline-offset: 3px; }
 button:disabled {
+  background-color: #7CFF4F;
   opacity: 0.5;
   cursor: not-allowed;
   transform: none;
 }
 
+/* La pista: lo más grande de la pantalla */
 #mensaje {
-  font-size: 24px;
-  margin: 20px 0;
+  font-size: clamp(3.2rem, 10vw, 6rem);
+  line-height: 1.1;
+  margin: auto 0;
+  padding: 20px 0;
   min-height: 40px;
   transition: font-size 0.3s;
 }
 
+#contador {
+  font-size: 1.8rem;
+}
+
 #historial {
-  margin-top: 20px;
-  font-size: 14px;
-  color: #aaa;
+  margin-top: 8px;
+  font-size: 1.3rem;
+  color: #D2C2F5;
 }
 
 #btnReiniciar {
-  background-color: #0f3460;
-  margin-top: 12px;
+  background-color: #FF4FA3;
+  box-shadow: 0 6px 0 #A82566;
+  margin-top: 16px;
+  margin-bottom: 8px;
+}
+#btnReiniciar:hover { background-color: #FF7DBB; }
+
+/* === Alien que aparece al ganar === */
+#alien {
+  display: none; /* escondido hasta que ganes */
+  position: relative;
+  width: 95px;
+  margin-bottom: 12px;
+  pointer-events: none;
+}
+#alien svg { display: block; width: 100%; overflow: visible; }
+
+/* script.js le pone esta clase al ganar (y a veces también alien-guina) */
+#alien.alien-baila { display: block; }
+
+/* Llegada: dura 3 segundos en total */
+#alien .platillo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  animation: platillo-vuela 3s ease-in-out both;
+}
+.platillo-luz { animation: platillo-parpadea 0.3s infinite alternate; }
+.rayo {
+  position: absolute;
+  top: 34%;
+  bottom: 0;
+  left: 5%;
+  right: 5%;
+  background: rgba(124, 255, 79, 0.35);
+  clip-path: polygon(35% 0, 65% 0, 100% 100%, 0 100%);
+  transform-origin: 50% 0;
+  animation: rayo-baja 3s ease-in-out both;
+}
+
+.alien-linea {
+  fill: none;
+  stroke: #7CFF4F;
+  stroke-width: 11;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.alien-ojo-cerrado {
+  fill: none;
+  stroke: #1B1035;
+  stroke-width: 7;
+  stroke-linecap: round;
+  opacity: 0;
+}
+
+/* Punto desde donde gira cada parte */
+.alien-brazo-izq { transform-origin: 75px 160px; }
+.alien-brazo-der { transform-origin: 125px 160px; }
+.alien-cabeza { transform-origin: 100px 144px; }
+
+/* Baile: empieza a los 3 segundos, cuando el platillo ya se fue */
+.alien-dibujo {
+  transform-origin: 50% 100%;
+  animation: alien-baja 3s ease-in-out both, alien-baile 0.9s ease-in-out 3s infinite;
+}
+.alien-cabeza { animation: alien-cabeceo 0.9s ease-in-out 3s infinite; }
+.alien-brazo-izq,
+.alien-brazo-der { animation: alien-brazo 0.9s ease-in-out 3s infinite; }
+.alien-pierna-izq { animation: alien-pierna 0.9s ease-in-out 3s infinite; }
+.alien-pierna-der { animation: alien-pierna 0.9s ease-in-out 3.45s infinite; }
+
+/* Guiño mientras baila */
+.alien-guina .alien-ojo-abierto { animation: alien-abierto 2s 3s infinite; }
+.alien-guina .alien-ojo-cerrado { animation: alien-cerrado 2s 3s infinite; }
+
+@keyframes platillo-vuela {
+  0% { transform: translate(-60vw, -40vh) rotate(15deg); }
+  30% { transform: translate(0, 0) rotate(-6deg); }
+  38%, 68% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(0, -6px) rotate(2deg); }
+  75% { transform: translate(-8px, 6px) rotate(-8deg); opacity: 1; }
+  99% { transform: translate(35vw, -75vh) rotate(20deg) scale(0.2); opacity: 1; }
+  100% { transform: translate(35vw, -75vh) rotate(20deg) scale(0.2); opacity: 0; }
+}
+@keyframes platillo-parpadea {
+  from { opacity: 1; }
+  to { opacity: 0.3; }
+}
+@keyframes rayo-baja {
+  0%, 36% { transform: scaleY(0); opacity: 1; }
+  43%, 65% { transform: scaleY(1); opacity: 1; }
+  71%, 100% { transform: scaleY(0); opacity: 0; }
+}
+@keyframes alien-baja {
+  0%, 42% { transform: translateY(-55%) scale(0.1); opacity: 0; }
+  46% { transform: translateY(-48%) scale(0.2); opacity: 1; }
+  64%, 74% { transform: translateY(0) scale(0.45); opacity: 1; }
+  90% { transform: translateY(0) scale(1.12); opacity: 1; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+@keyframes alien-baile {
+  0%, 50%, 100% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(12px, -12px) rotate(9deg); }
+  75% { transform: translate(-12px, -12px) rotate(-9deg); }
+}
+@keyframes alien-cabeceo {
+  0%, 50%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-12deg); }
+  75% { transform: rotate(12deg); }
+}
+@keyframes alien-brazo {
+  0%, 50%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-30deg); }
+  75% { transform: rotate(30deg); }
+}
+@keyframes alien-pierna {
+  0%, 50%, 100% { transform: translateY(0); }
+  25% { transform: translateY(-12px); }
+}
+@keyframes alien-abierto {
+  0%, 40% { opacity: 1; }
+  41%, 74% { opacity: 0; }
+  75%, 100% { opacity: 1; }
+}
+@keyframes alien-cerrado {
+  0%, 40% { opacity: 0; }
+  41%, 74% { opacity: 1; }
+  75%, 100% { opacity: 0; }
+}
+
+/* En pantallas anchas el alien va en la esquina, sin empujar nada */
+@media (min-width: 900px) {
+  .game-card { position: relative; }
+  #alien {
+    position: absolute;
+    left: 40px;
+    bottom: 20px;
+    width: 170px;
+    margin-bottom: 0;
+  }
+  #historial { max-width: calc(100% - 480px); }
 }
 
 @media (max-width: 480px) {
-  .game-card { padding: 30px 20px; }
-  .controls { flex-direction: column; align-items: center; }
+  .game-card { padding: 24px 16px; }
+  .controls { flex-direction: column; align-items: center; width: 100%; }
   input { width: 80%; }
   button { width: 80%; }
 }

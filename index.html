@@ -3,28 +3,79 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Adivina el Número</title>
+  <title>👽 El Alien Burlón</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&display=swap">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <div class="game-card" id="game-card">
-    <h1>🎯 Adivina el Número</h1>
-    <p class="subtitle">Estoy pensando en un número del 1 al 100...</p>
+    <h1>👽 El Alien Burlón</h1>
+    <p class="subtitle">🤫 Escondo un número del 1 al 100</p>
 
     <div class="controls">
-      <input type="number" id="inputIntento" min="1" max="100" placeholder="?">
-      <button id="btnAdivinar">Adivinar</button>
+      <input type="number" id="inputIntento" min="1" max="100" placeholder="👾 ?">
+      <button id="btnAdivinar">🛸 ¡Lanzar!</button>
     </div>
 
     <p id="mensaje"></p>
+
+    <!-- Alien que aparece al ganar -->
+    <div id="alien" aria-hidden="true">
+      <!-- Platillo volador -->
+      <svg class="platillo" viewBox="0 0 200 110">
+        <path d="M60 52 C60 10 140 10 140 52 Z" fill="#C7A8FF" />
+        <path d="M74 44 C76 28 88 22 98 21" fill="none" stroke="#F4EEFF" stroke-width="6" stroke-linecap="round" />
+        <ellipse cx="100" cy="82" rx="42" ry="14" fill="#A82566" />
+        <ellipse cx="100" cy="64" rx="92" ry="24" fill="#FF4FA3" />
+        <circle class="platillo-luz" cx="36" cy="64" r="8" fill="#7CFF4F" />
+        <circle class="platillo-luz" cx="79" cy="73" r="8" fill="#7CFF4F" />
+        <circle class="platillo-luz" cx="121" cy="73" r="8" fill="#7CFF4F" />
+        <circle class="platillo-luz" cx="164" cy="64" r="8" fill="#7CFF4F" />
+      </svg>
+      <!-- Rayo que baja al alien -->
+      <div class="rayo"></div>
+      <!-- Alien -->
+      <svg class="alien-dibujo" viewBox="0 0 200 240">
+        <!-- Piernas -->
+        <path class="alien-linea alien-pierna-izq" d="M85 195 V228 H70" />
+        <path class="alien-linea alien-pierna-der" d="M115 195 V228 H130" />
+        <!-- Brazos -->
+        <path class="alien-linea alien-brazo-izq" d="M75 160 Q45 165 35 135" />
+        <path class="alien-linea alien-brazo-der" d="M125 160 Q155 165 165 135" />
+        <!-- Cuerpo -->
+        <ellipse cx="100" cy="172" rx="32" ry="34" fill="#7CFF4F" />
+        <ellipse cx="100" cy="178" rx="18" ry="20" fill="#C9FFB5" />
+        <!-- Cabeza -->
+        <g class="alien-cabeza">
+          <path class="alien-linea" d="M72 40 L58 14" />
+          <path class="alien-linea" d="M128 40 L142 14" />
+          <circle cx="58" cy="13" r="9" fill="#FF4FA3" />
+          <circle cx="142" cy="13" r="9" fill="#FF4FA3" />
+          <path d="M100 28 C150 28 168 62 156 95 C146 124 122 144 100 144 C78 144 54 124 44 95 C32 62 50 28 100 28 Z" fill="#7CFF4F" />
+          <!-- Ojo izquierdo -->
+          <ellipse cx="74" cy="82" rx="17" ry="23" fill="#1B1035" />
+          <circle cx="80" cy="73" r="6" fill="#F4EEFF" />
+          <!-- Ojo derecho: abierto y cerrado -->
+          <g class="alien-ojo-abierto">
+            <ellipse cx="126" cy="82" rx="17" ry="23" fill="#1B1035" />
+            <circle cx="132" cy="73" r="6" fill="#F4EEFF" />
+          </g>
+          <path class="alien-ojo-cerrado" d="M109 86 Q126 70 143 86" />
+          <!-- Boca y lengua -->
+          <path d="M80 114 H120 Q118 134 100 134 Q82 134 80 114 Z" fill="#1B1035" />
+          <ellipse cx="104" cy="128" rx="9" ry="6" fill="#FF4FA3" />
+        </g>
+      </svg>
+    </div>
     <p id="contador">Intentos: 0</p>
     <p id="historial">Historial: </p>
 
     <button id="btnReiniciar" style="display: none;">
-      🔄 Jugar de nuevo
+      😜 ¡Otra ronda!
     </button>
   </div>
 
+  <script src="estilos.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
