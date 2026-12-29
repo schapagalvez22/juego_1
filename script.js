@@ -31,6 +31,24 @@ let nombreJugador = '';
 let esperaRanking;
 let esperaBienvenida;
 
+// --- Burlas al fallar: de la más suave a la más pesada ---
+const burlasAlto = [
+  '🚀 ¡Te pasaste, cohete loco! ',
+  '🪐 ¡Te pasaste de planeta, turista espacial! ',
+  '🙄 ¡Muy alto! ¿Cuentas con los pies? ',
+  '😂 ¡Te pasaste! Mi mascota adivina mejor. ',
+  '🤡 ¡Muy alto! Hasta un meteorito acierta más. ',
+  '💀 ¡Te pasaste! Ríndete, vergüenza de la galaxia. '
+];
+const burlasBajo = [
+  '🐌 ¡Te quedaste corto, caracol espacial! ',
+  '🌑 ¡Te quedaste corto, dormilón lunar! ',
+  '🙄 ¡Muy bajo! ¿Se te acabó el combustible? ',
+  '😂 ¡Te quedaste corto! Mi abuela lanza mejor. ',
+  '🤡 ¡Muy bajo! Hasta una piedra lunar acierta. ',
+  '💀 ¡Te quedaste corto! Ríndete, desastre galáctico. '
+];
+
 console.log('(DEBUG) Número secreto:', numeroSecreto);
 
 // --- Mostrar un mensaje en la página ---
@@ -52,6 +70,18 @@ function obtenerPista(intento, secreto) {
   } else {
     return '🧊 ¡Congelado, jajaja!';
   }
+}
+
+// --- Elegir la burla según los intentos ---
+function elegirBurla(burlas) {
+  let posicion = intentos - 1;
+
+  // Si ya no quedan burlas nuevas, se repite la más pesada
+  if (posicion >= burlas.length) {
+    posicion = burlas.length - 1;
+  }
+
+  return burlas[posicion];
 }
 
 // --- Al ganar: el platillo deja al alien y baila (a veces guiña el ojo) ---
@@ -95,10 +125,10 @@ function verificarIntento() {
     esperaRanking = setTimeout(abrirRanking, 5500);
   } else if (valor > numeroSecreto) {
     let pista = obtenerPista(valor, numeroSecreto);
-    mostrarMensaje('🚀 ¡Te pasaste, cohete loco! ' + pista, colorMuyAlto);
+    mostrarMensaje(elegirBurla(burlasAlto) + pista, colorMuyAlto);
   } else {
     let pista = obtenerPista(valor, numeroSecreto);
-    mostrarMensaje('🐌 ¡Te quedaste corto, caracol espacial! ' + pista, colorMuyBajo);
+    mostrarMensaje(elegirBurla(burlasBajo) + pista, colorMuyBajo);
   }
 
   // Limpiar input y enfocar
