@@ -8,7 +8,22 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="game-card" id="game-card">
+  <!-- Pantalla de bienvenida -->
+  <div id="bienvenida">
+    <h2>🤫 ¡Escondí mi número y jamás lo encontrarás!</h2>
+    <label for="inputNombre">👾 ¿Quién se atreve a buscarlo?</label>
+    <input type="text" id="inputNombre" maxlength="15" autocomplete="off" autofocus>
+    <button id="btnEntrar">🔥 ¡Yo me atrevo!</button>
+    <p id="avisoNombre"></p>
+  </div>
+  <div id="polvo" aria-hidden="true"></div>
+
+  <div class="game-card" id="game-card" inert>
+    <div class="barra">
+      <p id="jugador"></p>
+      <button id="btnRanking">🏆 Ver ranking</button>
+      <button id="btnCambiar">👥 Cambiar jugador</button>
+    </div>
     <h1>👽 El Alien Burlón</h1>
     <p class="subtitle">🤫 Escondo un número del 1 al 100</p>
 
@@ -73,6 +88,23 @@
     <button id="btnReiniciar" style="display: none;">
       😜 ¡Otra ronda!
     </button>
+  </div>
+
+  <!-- Panel con los mejores puntajes -->
+  <div id="panelRanking" inert>
+    <h2>🍀 No son genios, tuvieron suerte</h2>
+    <table id="tablaRanking">
+      <thead>
+        <tr>
+          <th>🪐 Órbita</th>
+          <th>🧑‍🚀 Suertudo</th>
+          <th>🚀 Lanzamientos</th>
+        </tr>
+      </thead>
+      <tbody id="filasRanking"></tbody>
+    </table>
+    <p id="rankingVacio">🦗 ¡Ni con suerte me ganan!</p>
+    <button id="btnCerrarRanking">👋 ¡Cerrar!</button>
   </div>
 
   <script src="estilos.js"></script>
