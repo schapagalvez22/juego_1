@@ -1,135 +1,144 @@
+/* Selector universal: aplica estos ajustes iniciales a todos los elementos. */
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
+/* Estilos generales del cuerpo, que contiene toda la página. */
 body {
-  font-family: 'Bangers', Impact, sans-serif;
-  letter-spacing: 1px;
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: stretch;
-  background: #1B1035;
-  color: #F4EEFF;
-  padding: 0;
+  font-family: 'Bangers', Impact, sans-serif; /* Usa Bangers; Impact y sans-serif son alternativas. */
+  letter-spacing: 1px; /* Separa ligeramente las letras. */
+  min-height: 100vh; /* Hace que el cuerpo mida al menos la altura visible de la ventana. */
+  display: flex; /* Activa Flexbox para organizar el contenido. */
+  justify-content: center; /* Centra los elementos horizontalmente. */
+  align-items: stretch; /* Estira los elementos para ocupar la altura disponible. */
+  background: #1B1035; /* Fondo morado oscuro. */
+  color: #F4EEFF; /* Color de texto general claro. */
+  padding: 0; /* Quita el espacio por defecto alrededor del cuerpo. */
 }
 
-/* La "tarjeta" ahora es toda la página */
+/* La tarjeta principal del juego ocupa toda la página. */
 .game-card {
-  background: #1B1035;
-  border: 8px solid #1B1035;
-  border-radius: 0;
-  padding: 32px 40px;
-  max-width: none;
-  width: 100%;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  box-shadow: inset 0 0 0 rgba(124, 255, 79, 0);
-  transition: border-color 0.5s, box-shadow 0.5s;
+  background: #1B1035; /* Mantiene el fondo morado de la página. */
+  border: 8px solid #1B1035; /* Reserva un borde que puede volverse verde al ganar. */
+  border-radius: 0; /* Deja rectas las esquinas para el diseño de pantalla completa. */
+  padding: 32px 40px; /* Espacio interior: vertical y horizontal. */
+  max-width: none; /* No limita el ancho máximo de la tarjeta. */
+  width: 100%; /* Ocupa todo el ancho disponible. */
+  min-height: 100vh; /* Ocupa al menos toda la altura de la pantalla. */
+  display: flex; /* Organiza los elementos hijos con Flexbox. */
+  flex-direction: column; /* Coloca los elementos uno debajo del otro. */
+  align-items: center; /* Centra los elementos hijos horizontalmente. */
+  text-align: center; /* Centra el texto de la tarjeta. */
+  box-shadow: inset 0 0 0 rgba(124, 255, 79, 0); /* Sombra inicial transparente, antes de ganar. */
+  transition: border-color 0.5s, box-shadow 0.5s; /* Suaviza los cambios del borde y el brillo. */
 }
 
-/* Ningún elemento puede ser más ancho que la página */
+/* Los hijos directos de la tarjeta no deben desbordarse en pantallas angostas. */
 .game-card > * {
-  max-width: 100%;
-  overflow-wrap: anywhere;
+  max-width: 100%; /* Limita cada hijo al ancho de la tarjeta. */
+  overflow-wrap: anywhere; /* Permite partir palabras largas si hace falta. */
 }
 
+/* Estilo del título principal. */
 h1 {
-  color: #7CFF4F;
-  font-size: 2.5rem;
-  font-weight: 400;
-  margin-bottom: 4px;
+  color: #7CFF4F; /* Verde alien. */
+  font-size: 2.5rem; /* Tamaño del título relativo al tamaño base de texto. */
+  font-weight: 400; /* Usa un grosor normal en vez de negrita. */
+  margin-bottom: 4px; /* Separa el título del subtítulo. */
 }
 
+/* Texto secundario que explica el objetivo. */
 .subtitle {
-  color: #D2C2F5;
-  font-size: 1.3rem;
-  margin-bottom: 24px;
+  color: #D2C2F5; /* Lila suave. */
+  font-size: 1.3rem; /* Un poco más grande que el texto normal. */
+  margin-bottom: 24px; /* Deja espacio antes de los controles. */
 }
 
+/* Contenedor del campo numérico y del botón para lanzar. */
 .controls {
-  display: flex;
-  gap: 16px;
-  justify-content: center;
-  margin-bottom: 16px;
+  display: flex; /* Coloca campo y botón en una fila. */
+  gap: 16px; /* Separa ambos controles. */
+  justify-content: center; /* Centra la fila dentro de la tarjeta. */
+  margin-bottom: 16px; /* Separa los controles del mensaje. */
 }
 
-/* Cuadro y botón del juego, más grandes */
+/* El campo y el botón principal son más grandes que los controles secundarios. */
 .controls input,
 .controls button {
-  padding: 16px 36px;
-  font-size: 34px;
+  padding: 16px 36px; /* Aumenta el espacio interior para facilitar el uso. */
+  font-size: 34px; /* Hace el texto de los controles más grande. */
 }
-.controls input { padding: 16px 12px; }
+.controls input { padding: 16px 12px; } /* Ajusta el espacio horizontal del campo numérico. */
 
-/* button e input no heredan la fuente solos */
+/* Los botones y campos no siempre heredan estas propiedades automáticamente. */
 button,
 input {
-  font-family: inherit;
-  letter-spacing: inherit;
+  font-family: inherit; /* Copia la fuente definida en body. */
+  letter-spacing: inherit; /* Copia el espaciado de letras definido en body. */
 }
 
+/* Estilo general para todos los campos de entrada. */
 input {
-  padding: 12px;
-  font-size: 28px;
-  width: 190px;
-  text-align: center;
-  border: 4px solid #FF4FA3;
-  border-radius: 16px;
-  background: #2E1C58;
-  color: #F4EEFF;
-  outline: none;
-  transition: border-color 0.3s, box-shadow 0.3s;
+  padding: 12px; /* Espacio entre el texto y los bordes del campo. */
+  font-size: 28px; /* Tamaño del texto escrito. */
+  width: 190px; /* Ancho base de los campos. */
+  text-align: center; /* Centra el valor dentro del campo. */
+  border: 4px solid #FF4FA3; /* Borde rosa. */
+  border-radius: 16px; /* Redondea las esquinas. */
+  background: #2E1C58; /* Fondo morado medio. */
+  color: #F4EEFF; /* Color del texto escrito. */
+  outline: none; /* Quita el contorno predeterminado del navegador. */
+  transition: border-color 0.3s, box-shadow 0.3s; /* Anima suavemente el foco. */
 }
-input::placeholder { color: #D2C2F5; }
+input::placeholder { color: #D2C2F5; } /* Color del texto de ejemplo dentro del campo. */
 input:focus {
-  border-color: #7CFF4F;
-  box-shadow: 0 0 0 4px rgba(124, 255, 79, 0.35);
+  border-color: #7CFF4F; /* Al enfocar el campo, el borde se vuelve verde. */
+  box-shadow: 0 0 0 4px rgba(124, 255, 79, 0.35); /* Añade un halo para destacar el foco. */
 }
-/* Ocultar flechas del input numérico */
+/* Oculta los controles de subir y bajar que algunos navegadores agregan a los números. */
 input::-webkit-inner-spin-button,
 input::-webkit-outer-spin-button { -webkit-appearance: none; }
 input[type=number] { -moz-appearance: textfield; }
 
+/* Estilo general de los botones. */
 button {
-  padding: 12px 32px;
-  font-size: 28px;
-  background-color: #7CFF4F;
-  color: #1B1035;
-  border: none;
-  border-radius: 16px;
-  box-shadow: 0 6px 0 #3C9A1E;
-  cursor: pointer;
-  transition: transform 0.2s, background-color 0.3s;
+  padding: 12px 32px; /* Espacio interior vertical y horizontal. */
+  font-size: 28px; /* Tamaño del texto del botón. */
+  background-color: #7CFF4F; /* Fondo verde. */
+  color: #1B1035; /* Texto oscuro para contrastar con el fondo. */
+  border: none; /* Quita el borde predeterminado del navegador. */
+  border-radius: 16px; /* Redondea las esquinas del botón. */
+  box-shadow: 0 6px 0 #3C9A1E; /* Crea una sombra inferior como borde tridimensional. */
+  cursor: pointer; /* Muestra una mano al pasar el cursor. */
+  transition: transform 0.2s, background-color 0.3s; /* Suaviza el movimiento y el cambio de color. */
 }
 button:hover {
-  background-color: #A4FF85;
-  transform: translateY(-2px);
+  background-color: #A4FF85; /* Aclara el botón cuando se apunta con el cursor. */
+  transform: translateY(-2px); /* Lo mueve dos píxeles hacia arriba. */
 }
-button:active { transform: translateY(4px); }
-button:focus-visible { outline: 4px solid #F4EEFF; outline-offset: 3px; }
+button:active { transform: translateY(4px); } /* Al pulsarlo, parece hundirse. */
+button:focus-visible { outline: 4px solid #F4EEFF; outline-offset: 3px; } /* Señala el foco de teclado. */
 button:disabled {
-  background-color: #7CFF4F;
-  opacity: 0.5;
-  cursor: not-allowed;
-  transform: none;
+  background-color: #7CFF4F; /* Conserva el color, pero el estado se distingue por su opacidad. */
+  opacity: 0.5; /* Hace más transparente un botón deshabilitado. */
+  cursor: not-allowed; /* Indica que no se puede pulsar. */
+  transform: none; /* Evita el efecto de movimiento al pasar o pulsar. */
 }
 
-/* La pista: lo más grande de la pantalla */
+/* El mensaje, donde aparecen pistas y resultados, es el texto más grande. */
 #mensaje {
-  font-size: clamp(2.8rem, 8vw, 5rem);
-  line-height: 1.1;
-  margin: auto 0;
-  padding: 20px 0;
-  min-height: 40px;
-  transition: font-size 0.3s;
+  font-size: clamp(2.8rem, 8vw, 5rem); /* Ajusta el tamaño entre mínimo, tamaño adaptable y máximo. */
+  line-height: 1.1; /* Controla la distancia vertical entre líneas. */
+  margin: auto 0; /* Usa espacio flexible vertical para centrar el mensaje en la tarjeta. */
+  padding: 20px 0; /* Deja espacio arriba y abajo del mensaje. */
+  min-height: 40px; /* Reserva altura para que el diseño no salte cuando cambia el texto. */
+  transition: font-size 0.3s; /* Suaviza cambios de tamaño si las reglas adaptables lo requieren. */
 }
 
+/* Tamaño del contador de intentos. */
 #contador {
   font-size: 1.8rem;
 }
 
+/* El historial es más pequeño y de color suave para distinguirlo del contador. */
 #historial {
   margin-top: 8px;
   font-size: 1.3rem;
@@ -142,9 +151,11 @@ button:disabled {
   margin-top: 16px;
   margin-bottom: 8px;
 }
+/* El botón de otra ronda se aclara al pasar el cursor. */
 #btnReiniciar:hover { background-color: #FF7DBB; }
 
 /* === Alien que aparece al ganar === */
+/* Este contenedor agrupa el platillo, el rayo y el dibujo del alien. */
 #alien {
   display: none; /* escondido hasta que ganes */
   position: relative;
@@ -152,12 +163,13 @@ button:disabled {
   margin-bottom: 12px;
   pointer-events: none;
 }
+/* Los SVG se muestran como bloques y ocupan el ancho del contenedor del alien. */
 #alien svg { display: block; width: 100%; overflow: visible; }
 
 /* script.js le pone esta clase al ganar (y a veces también alien-guina) */
 #alien.alien-baila { display: block; }
 
-/* Llegada: dura 3 segundos en total */
+/* El platillo se posiciona sobre el alien y vuela durante tres segundos. */
 #alien .platillo {
   position: absolute;
   top: 0;
@@ -165,7 +177,9 @@ button:disabled {
   z-index: 2;
   animation: platillo-vuela 3s ease-in-out both;
 }
+/* Luces del platillo: alternan su opacidad cada 0,3 segundos. */
 .platillo-luz { animation: platillo-parpadea 0.3s infinite alternate; }
+/* Haz de luz que se despliega debajo del platillo. */
 .rayo {
   position: absolute;
   top: 34%;
@@ -178,6 +192,7 @@ button:disabled {
   animation: rayo-baja 3s ease-in-out both;
 }
 
+/* Apariencia compartida por los trazos SVG del alien. */
 .alien-linea {
   fill: none;
   stroke: #7CFF4F;
@@ -185,6 +200,7 @@ button:disabled {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+/* Apariencia inicial del trazo que representa el ojo cerrado. */
 .alien-ojo-cerrado {
   fill: none;
   stroke: #1B1035;
@@ -193,164 +209,185 @@ button:disabled {
   opacity: 0;
 }
 
-/* Punto desde donde gira cada parte */
+/* Define el punto de giro (bisagra) de brazos y cabeza durante sus animaciones. */
 .alien-brazo-izq { transform-origin: 75px 160px; }
 .alien-brazo-der { transform-origin: 125px 160px; }
 .alien-cabeza { transform-origin: 100px 144px; }
 
-/* Baile: empieza a los 3 segundos, cuando el platillo ya se fue */
+/* El dibujo baja primero y empieza a bailar después de tres segundos. */
 .alien-dibujo {
   transform-origin: 50% 100%;
   animation: alien-baja 3s ease-in-out both, alien-baile 0.9s ease-in-out 3s infinite;
 }
+/* Cabeza y brazos se balancean con ciclos de 0,9 segundos. */
 .alien-cabeza { animation: alien-cabeceo 0.9s ease-in-out 3s infinite; }
 .alien-brazo-izq,
 .alien-brazo-der { animation: alien-brazo 0.9s ease-in-out 3s infinite; }
+/* Las piernas se mueven alternadamente; la derecha empieza un poco después. */
 .alien-pierna-izq { animation: alien-pierna 0.9s ease-in-out 3s infinite; }
 .alien-pierna-der { animation: alien-pierna 0.9s ease-in-out 3.45s infinite; }
 
 /* Guiño mientras baila */
+/* Estas reglas solo aplican cuando JavaScript agrega la clase alien-guina. */
 .alien-guina .alien-ojo-abierto { animation: alien-abierto 2s 3s infinite; }
 .alien-guina .alien-ojo-cerrado { animation: alien-cerrado 2s 3s infinite; }
 
 @keyframes platillo-vuela {
+  /* Inicio: aparece fuera de la pantalla, arriba y a la izquierda. */
   0% { transform: translate(-60vw, -40vh) rotate(15deg); }
+  /* Llega al centro y corrige su inclinación. */
   30% { transform: translate(0, 0) rotate(-6deg); }
+  /* Se queda flotando un instante. */
   38%, 68% { transform: translate(0, 0) rotate(0deg); }
   50% { transform: translate(0, -6px) rotate(2deg); }
+  /* Se prepara para salir de escena. */
   75% { transform: translate(-8px, 6px) rotate(-8deg); opacity: 1; }
+  /* Se aleja, se hace pequeño y desaparece. */
   99% { transform: translate(35vw, -75vh) rotate(20deg) scale(0.2); opacity: 1; }
   100% { transform: translate(35vw, -75vh) rotate(20deg) scale(0.2); opacity: 0; }
 }
 @keyframes platillo-parpadea {
+  /* El brillo alterna entre visible y más tenue. */
   from { opacity: 1; }
   to { opacity: 0.3; }
 }
 @keyframes rayo-baja {
+  /* El rayo comienza encogido y luego se despliega y se recoge. */
   0%, 36% { transform: scaleY(0); opacity: 1; }
   43%, 65% { transform: scaleY(1); opacity: 1; }
   71%, 100% { transform: scaleY(0); opacity: 0; }
 }
 @keyframes alien-baja {
+  /* El alien aparece pequeño y transparente, como si descendiera del platillo. */
   0%, 42% { transform: translateY(-55%) scale(0.1); opacity: 0; }
   46% { transform: translateY(-48%) scale(0.2); opacity: 1; }
   64%, 74% { transform: translateY(0) scale(0.45); opacity: 1; }
+  /* Aterriza, crece un poco de más y termina en su tamaño normal. */
   90% { transform: translateY(0) scale(1.12); opacity: 1; }
   100% { transform: translateY(0) scale(1); opacity: 1; }
 }
 @keyframes alien-baile {
+  /* Posición central al inicio, a mitad y al terminar cada ciclo. */
   0%, 50%, 100% { transform: translate(0, 0) rotate(0deg); }
+  /* Se inclina y se mueve hacia la derecha. */
   25% { transform: translate(12px, -12px) rotate(9deg); }
+  /* Luego se inclina hacia el lado contrario. */
   75% { transform: translate(-12px, -12px) rotate(-9deg); }
 }
 @keyframes alien-cabeceo {
+  /* La cabeza vuelve al centro entre cada inclinación. */
   0%, 50%, 100% { transform: rotate(0deg); }
   25% { transform: rotate(-12deg); }
   75% { transform: rotate(12deg); }
 }
 @keyframes alien-brazo {
+  /* Los brazos vuelven a su posición inicial entre movimientos. */
   0%, 50%, 100% { transform: rotate(0deg); }
   25% { transform: rotate(-30deg); }
   75% { transform: rotate(30deg); }
 }
 @keyframes alien-pierna {
+  /* Cada pierna vuelve al suelo después de levantarse. */
   0%, 50%, 100% { transform: translateY(0); }
   25% { transform: translateY(-12px); }
 }
 @keyframes alien-abierto {
+  /* Alterna la visibilidad del ojo abierto durante el guiño. */
   0%, 40% { opacity: 1; }
   41%, 74% { opacity: 0; }
   75%, 100% { opacity: 1; }
 }
 @keyframes alien-cerrado {
+  /* El ojo cerrado aparece cuando se oculta el ojo abierto. */
   0%, 40% { opacity: 0; }
   41%, 74% { opacity: 1; }
   75%, 100% { opacity: 0; }
 }
 
-/* En pantallas anchas el alien va en la esquina, sin empujar nada */
+/* Media query: estas reglas se aplican cuando la pantalla tiene 900 px o más de ancho. */
 @media (min-width: 900px) {
-  .game-card { position: relative; }
+  .game-card { position: relative; } /* Sirve como referencia para ubicar al alien absolutamente. */
   #alien {
-    position: absolute;
-    left: 40px;
-    bottom: 20px;
-    width: 170px;
-    margin-bottom: 0;
+    position: absolute; /* Saca al alien del flujo para que no empuje otros elementos. */
+    left: 40px; /* Lo separa 40 px del borde izquierdo de la tarjeta. */
+    bottom: 20px; /* Lo separa 20 px del borde inferior. */
+    width: 170px; /* Hace el dibujo más grande en pantallas anchas. */
+    margin-bottom: 0; /* Quita el margen usado en la disposición normal. */
   }
-  #historial { max-width: calc(100% - 480px); }
+  #historial { max-width: calc(100% - 480px); } /* Reserva espacio para que el historial no choque con el alien. */
   .game-card .barra {
-    position: absolute;
-    top: 20px;
-    left: 32px;
-    right: 32px;
-    width: auto;
+    position: absolute; /* Fija la barra arriba sin ocupar espacio en el resto del diseño. */
+    top: 20px; /* Distancia desde la parte superior de la tarjeta. */
+    left: 32px; /* Margen izquierdo. */
+    right: 32px; /* Margen derecho. */
+    width: auto; /* Deja que left y right determinen el ancho. */
   }
 }
 
 /* === Pantalla de bienvenida === */
+/* Cubre la ventana completa y queda por encima del juego hasta que se entra. */
 #bienvenida {
-  position: fixed;
-  inset: 0; /* pegada a los cuatro bordes */
-  z-index: 10;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 20px;
-  padding: 32px 24px;
-  overflow-y: auto;
-  text-align: center;
-  background: #1B1035;
+  position: fixed; /* Permanece sobre la página aunque se desplace. */
+  inset: 0; /* Equivale a top, right, bottom y left en cero. */
+  z-index: 10; /* Define su capa; queda delante del juego. */
+  display: flex; /* Organiza el contenido con Flexbox. */
+  flex-direction: column; /* Apila título, campo, botón y aviso. */
+  align-items: center; /* Centra los elementos horizontalmente. */
+  gap: 20px; /* Separa los elementos hijos. */
+  padding: 32px 24px; /* Deja espacio respecto de los bordes de la pantalla. */
+  overflow-y: auto; /* Permite desplazarse verticalmente si el contenido no cabe. */
+  text-align: center; /* Centra el texto. */
+  background: #1B1035; /* Fondo morado oscuro. */
 }
 #bienvenida h2 {
-  margin-top: auto;
-  max-width: 1000px;
-  font-size: clamp(2.6rem, 8vw, 5.5rem);
-  font-weight: 400;
-  line-height: 1.1;
-  color: #7CFF4F;
+  margin-top: auto; /* Usa el espacio disponible para equilibrar el contenido verticalmente. */
+  max-width: 1000px; /* Evita que el encabezado se extienda demasiado en monitores grandes. */
+  font-size: clamp(2.6rem, 8vw, 5.5rem); /* Ajusta el tamaño entre mínimo, adaptable y máximo. */
+  font-weight: 400; /* Evita la negrita predeterminada del encabezado. */
+  line-height: 1.1; /* Mantiene juntas las líneas del título. */
+  color: #7CFF4F; /* Verde alien para destacar el mensaje. */
 }
 #bienvenida label {
-  font-size: clamp(1.5rem, 4vw, 2.2rem);
-  color: #F4EEFF;
+  font-size: clamp(1.5rem, 4vw, 2.2rem); /* El texto cambia de tamaño según el ancho de pantalla. */
+  color: #F4EEFF; /* Texto claro sobre el fondo oscuro. */
 }
 #inputNombre {
-  width: 100%;
-  max-width: 380px;
+  width: 100%; /* Puede ocupar el espacio disponible en una pantalla pequeña. */
+  max-width: 380px; /* Pero no supera 380 px en pantallas grandes. */
 }
-#btnEntrar { padding: 12px 20px; }
+#btnEntrar { padding: 12px 20px; } /* Ajusta el espacio interior del botón de bienvenida. */
 #avisoNombre {
-  min-height: 2rem;
-  margin-bottom: auto;
-  font-size: 1.5rem;
+  min-height: 2rem; /* Reserva sitio para que aparezca el aviso sin mover todo el diseño. */
+  margin-bottom: auto; /* Equilibra el espacio libre debajo del contenido. */
+  font-size: 1.5rem; /* Hace legible el aviso. */
 }
 
 /* Barra de arriba: nombre del jugador y botón para cambiarlo */
 .barra {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  margin-bottom: 8px;
+  display: flex; /* Coloca nombre y botones en una fila. */
+  justify-content: space-between; /* Distribuye el espacio entre los elementos. */
+  align-items: center; /* Alinea verticalmente el nombre y los botones. */
+  gap: 12px; /* Mantiene separación entre elementos. */
+  width: 100%; /* Usa todo el ancho disponible. */
+  margin-bottom: 8px; /* Separa la barra del título del juego. */
 }
 #btnCambiar,
 #btnRanking {
-  flex-shrink: 0;
-  width: auto;
-  padding: 6px 14px;
-  font-size: 1.1rem;
-  color: #1B1035;
-  background-color: #C7A8FF;
-  border-radius: 10px;
-  box-shadow: 0 4px 0 #A82566;
+  flex-shrink: 0; /* Evita que los botones se encojan demasiado. */
+  width: auto; /* Ajusta el ancho al texto y al espacio interior. */
+  padding: 6px 14px; /* Reduce el tamaño respecto de los botones principales. */
+  font-size: 1.1rem; /* Usa texto más pequeño. */
+  color: #1B1035; /* Texto oscuro. */
+  background-color: #C7A8FF; /* Fondo lila para botones secundarios. */
+  border-radius: 10px; /* Redondea sus esquinas. */
+  box-shadow: 0 4px 0 #A82566; /* Sombra inferior decorativa. */
 }
 #btnCambiar:hover,
-#btnRanking:hover { background-color: #F4EEFF; }
+#btnRanking:hover { background-color: #F4EEFF; } /* Aclara ambos botones secundarios al apuntarlos. */
 #jugador {
-  margin-right: auto; /* empuja los botones a la derecha */
-  font-size: 1.3rem;
-  color: #F4EEFF;
+  margin-right: auto; /* El espacio automático empuja los botones hacia la derecha. */
+  font-size: 1.3rem; /* Da algo más de tamaño al nombre del jugador. */
+  color: #F4EEFF; /* Texto claro. */
 }
 
 /* El nombre resalta en rosa */
@@ -358,142 +395,149 @@ button:disabled {
 
 /* Efecto Thanos: la bienvenida se borra de izquierda a derecha... */
 #bienvenida.desintegrar {
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(to right, transparent 48%, black 52%);
-  mask-image: linear-gradient(to right, transparent 48%, black 52%);
-  -webkit-mask-size: 250% 100%;
-  mask-size: 250% 100%;
-  animation: bienvenida-borrar 1.6s linear both;
+  overflow: hidden; /* Oculta lo que salga de los límites durante la animación. */
+  -webkit-mask-image: linear-gradient(to right, transparent 48%, black 52%); /* Máscara para navegadores WebKit. */
+  mask-image: linear-gradient(to right, transparent 48%, black 52%); /* Máscara que revela una franja móvil. */
+  -webkit-mask-size: 250% 100%; /* Agranda la máscara para poder desplazarla. */
+  mask-size: 250% 100%; /* Tamaño estándar de la máscara. */
+  animation: bienvenida-borrar 1.6s linear both; /* Ejecuta la animación durante 1,6 segundos. */
 }
 @keyframes bienvenida-borrar {
+  /* La máscara se desplaza para borrar la bienvenida. */
   from { -webkit-mask-position: 100% 0; mask-position: 100% 0; }
   to { -webkit-mask-position: 0 0; mask-position: 0 0; }
 }
 
 /* ...y el polvo sale volando */
 #polvo {
-  position: fixed;
-  inset: 0;
-  z-index: 11;
-  overflow: hidden;
-  pointer-events: none;
+  position: fixed; /* Cubre la pantalla sin depender del desplazamiento. */
+  inset: 0; /* Se extiende desde cada borde de la ventana. */
+  z-index: 11; /* Se dibuja encima de la bienvenida. */
+  overflow: hidden; /* Recorta partículas que salgan de la pantalla. */
+  pointer-events: none; /* Permite hacer clic a través de las partículas. */
 }
 .grano {
-  position: absolute;
-  width: 8px;
-  height: 8px;
-  border-radius: 2px;
-  opacity: 0;
-  animation: grano-volar 1.4s ease-in;
+  position: absolute; /* JavaScript asigna una posición aleatoria dentro del contenedor. */
+  width: 8px; /* Ancho inicial de la partícula. */
+  height: 8px; /* Alto inicial de la partícula. */
+  border-radius: 2px; /* Suaviza las esquinas del cuadrado. */
+  opacity: 0; /* Comienza invisible; la animación cambia su opacidad. */
+  animation: grano-volar 1.4s ease-in; /* Aplica el movimiento y desvanecimiento. */
 }
-.grano-0 { background: #7CFF4F; }
-.grano-1 { background: #FF4FA3; width: 5px; height: 5px; animation-duration: 1.1s; }
-.grano-2 { background: #C7A8FF; width: 6px; height: 6px; animation-duration: 1.6s; }
+.grano-0 { background: #7CFF4F; } /* Primera variante: partícula verde. */
+.grano-1 { background: #FF4FA3; width: 5px; height: 5px; animation-duration: 1.1s; } /* Variante rosa y pequeña. */
+.grano-2 { background: #C7A8FF; width: 6px; height: 6px; animation-duration: 1.6s; } /* Variante lila. */
 @keyframes grano-volar {
+  /* Aparece, se desplaza en diagonal, gira y se reduce hasta desaparecer. */
   0% { opacity: 0; transform: translate(0, 0) rotate(0deg); }
   15% { opacity: 1; }
   100% { opacity: 0; transform: translate(180px, -140px) rotate(200deg) scale(0.2); }
 }
 
 /* === Panel de mejores puntajes === */
+/* Panel lateral que entra y sale desde el borde derecho de la ventana. */
 #panelRanking {
-  position: fixed;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 5;
-  width: 440px;
-  max-width: 90%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 24px;
-  padding: 32px 20px;
-  overflow-y: auto;
-  overflow-x: hidden;
-  text-align: center;
-  background: #2E1C58;
-  border-left: 8px solid #FF4FA3;
+  position: fixed; /* Permanece pegado a la ventana, sin ocupar espacio en el contenido. */
+  top: 0; /* Alineado con la parte superior. */
+  right: 0; /* Su borde derecho coincide con el borde de la ventana. */
+  bottom: 0; /* Alineado con la parte inferior. */
+  z-index: 5; /* Se dibuja encima del juego cuando está abierto. */
+  width: 440px; /* Ancho preferido del panel. */
+  max-width: 90%; /* En pantallas angostas no ocupa más del 90% del ancho. */
+  display: flex; /* Ordena el título, tabla y botón con Flexbox. */
+  flex-direction: column; /* Apila los contenidos del panel. */
+  align-items: center; /* Centra los contenidos horizontalmente. */
+  gap: 24px; /* Separa los elementos del panel. */
+  padding: 32px 20px; /* Espacio entre el contenido y los bordes del panel. */
+  overflow-y: auto; /* Permite desplazarse si la tabla no cabe verticalmente. */
+  overflow-x: hidden; /* Evita desplazamiento horizontal. */
+  text-align: center; /* Centra el texto y encabezados. */
+  background: #2E1C58; /* Fondo morado del ranking. */
+  border-left: 8px solid #FF4FA3; /* Borde rosa que separa el panel del juego. */
   /* Escondido fuera de la pantalla, a la derecha */
-  transform: translateX(100%);
-  visibility: hidden;
-  transition: transform 0.6s ease-out, visibility 0.6s;
+  transform: translateX(100%); /* Lo desplaza a la derecha, fuera de la pantalla. */
+  visibility: hidden; /* También lo oculta y evita enfocarlo mientras está cerrado. */
+  transition: transform 0.6s ease-out, visibility 0.6s; /* Anima la entrada y la salida. */
 }
 #panelRanking.abierto {
-  transform: translateX(0);
-  visibility: visible;
+  transform: translateX(0); /* Devuelve el panel a su posición visible. */
+  visibility: visible; /* Hace visible el panel abierto. */
 }
 #panelRanking h2 {
-  font-size: 2.2rem;
-  font-weight: 400;
-  line-height: 1.1;
-  color: #7CFF4F;
+  font-size: 2.2rem; /* Tamaño del título del ranking. */
+  font-weight: 400; /* Evita el grosor predeterminado del encabezado. */
+  line-height: 1.1; /* Mantiene compacto el texto si ocupa varias líneas. */
+  color: #7CFF4F; /* Verde alien. */
 }
 #tablaRanking {
-  width: 100%;
-  border-collapse: collapse;
+  width: 100%; /* La tabla usa el ancho disponible del panel. */
+  border-collapse: collapse; /* Une los bordes de las celdas. */
 }
 #tablaRanking th {
-  padding: 8px 4px;
-  font-size: 1.1rem;
-  font-weight: 400;
-  color: #D2C2F5;
+  padding: 8px 4px; /* Espacio interior de los encabezados. */
+  font-size: 1.1rem; /* Tamaño de los títulos de columna. */
+  font-weight: 400; /* Presenta el encabezado sin negrita fuerte. */
+  color: #D2C2F5; /* Color lila suave para los encabezados. */
 }
 #tablaRanking td {
-  padding: 12px 4px;
-  font-size: 1.5rem;
-  border-top: 2px solid #1B1035;
-  overflow-wrap: anywhere;
+  padding: 12px 4px; /* Espacio interior de cada dato. */
+  font-size: 1.5rem; /* Tamaño de nombres y resultados. */
+  border-top: 2px solid #1B1035; /* Línea que separa las filas. */
+  overflow-wrap: anywhere; /* Permite dividir nombres largos para que no desborden. */
 }
-#rankingVacio { font-size: 1.8rem; }
+#rankingVacio { font-size: 1.8rem; } /* Tamaño del mensaje que aparece si no hay puntajes. */
 
 /* Primer puesto: abducido por el platillo */
 #tablaRanking .primero td {
-  padding-top: 88px;
-  font-size: 2rem;
+  padding-top: 88px; /* Reserva sitio encima del primer nombre para el platillo. */
+  font-size: 2rem; /* Destaca los datos del primer lugar. */
 }
 .primero .nombre {
-  position: relative;
-  color: #F4EEFF;
+  position: relative; /* Sirve como referencia para colocar el platillo y el rayo encima. */
+  color: #F4EEFF; /* Hace legible el nombre sobre el efecto. */
 }
 .primero .platillo {
-  position: absolute;
-  top: 8px;
-  left: 50%;
-  width: 110px;
-  margin-left: -55px;
-  animation: platillo-flota 2s ease-in-out infinite;
+  position: absolute; /* Coloca el platillo sobre la celda del nombre. */
+  top: 8px; /* Distancia desde el borde superior de la celda. */
+  left: 50%; /* Empieza desde la mitad de la celda. */
+  width: 110px; /* Tamaño del platillo copiado. */
+  margin-left: -55px; /* Lo centra restando la mitad de su ancho. */
+  animation: platillo-flota 2s ease-in-out infinite; /* Lo hace flotar repetidamente. */
 }
 .rayo-ranking {
-  position: absolute;
-  top: 54px;
-  bottom: 0;
-  left: -60%;
-  right: -60%;
-  background: rgba(124, 255, 79, 0.3);
-  clip-path: polygon(40% 0, 60% 0, 100% 100%, 0 100%);
-  animation: rayo-late 2s ease-in-out infinite;
+  position: absolute; /* Coloca el rayo dentro de la celda del nombre. */
+  top: 54px; /* El rayo comienza debajo del platillo. */
+  bottom: 0; /* Se extiende hasta el fondo de la celda. */
+  left: -60%; /* Ensancha el lado izquierdo del haz. */
+  right: -60%; /* Ensancha el lado derecho del haz. */
+  background: rgba(124, 255, 79, 0.3); /* Verde semitransparente. */
+  clip-path: polygon(40% 0, 60% 0, 100% 100%, 0 100%); /* Recorta el bloque para darle forma de cono. */
+  animation: rayo-late 2s ease-in-out infinite; /* Hace que el haz pulse. */
 }
 @keyframes platillo-flota {
+  /* El platillo oscila ligeramente hacia arriba y cambia de inclinación. */
   0%, 100% { transform: translateY(0) rotate(-4deg); }
   50% { transform: translateY(-6px) rotate(4deg); }
 }
 @keyframes rayo-late {
+  /* El haz alterna entre su opacidad normal y una más tenue. */
   0%, 100% { opacity: 1; }
   50% { opacity: 0.5; }
 }
 
 @media (max-width: 480px) {
+  /* Media query para ajustar la interfaz en celulares angostos. */
+  /* Reduce los encabezados de la tabla para que quepan mejor. */
   #tablaRanking th { font-size: 0.95rem; }
-  .barra { flex-wrap: wrap; justify-content: center; gap: 6px 10px; }
-  #jugador { width: 100%; }
+  .barra { flex-wrap: wrap; justify-content: center; gap: 6px 10px; } /* Permite que los controles bajen a otra fila. */
+  #jugador { width: 100%; } /* Da al nombre una fila completa. */
   #btnCambiar,
-  #btnRanking { padding: 4px 10px; font-size: 1rem; }
-  .subtitle { margin-bottom: 12px; }
-  #mensaje { padding: 8px 0; }
-  #btnReiniciar { margin-top: 8px; margin-bottom: 0; }
-  .game-card { padding: 8px 16px; }
-  .controls { flex-direction: column; align-items: center; width: 100%; gap: 8px; }
-  input { width: 80%; }
-  button { width: 80%; }
+  #btnRanking { padding: 4px 10px; font-size: 1rem; } /* Compacta los botones superiores en el teléfono. */
+  .subtitle { margin-bottom: 12px; } /* Reduce espacio vertical para aprovechar la pantalla. */
+  #mensaje { padding: 8px 0; } /* Reduce el espacio alrededor de las pistas. */
+  #btnReiniciar { margin-top: 8px; margin-bottom: 0; } /* Ajusta los márgenes del botón de nueva ronda. */
+  .game-card { padding: 8px 16px; } /* Reduce el espacio interior de la tarjeta. */
+  .controls { flex-direction: column; align-items: center; width: 100%; gap: 8px; } /* Apila campo y botón. */
+  input { width: 80%; } /* Amplía el campo respecto del ancho disponible en móvil. */
+  button { width: 80%; } /* Hace los botones más cómodos para tocar. */
 }

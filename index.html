@@ -1,98 +1,142 @@
 <!DOCTYPE html>
+<!-- Indica al navegador que este documento usa HTML moderno. -->
 <html lang="es">
 <head>
+  <!-- Permite mostrar correctamente tildes, eñes y emojis. -->
   <meta charset="UTF-8">
+  <!-- Adapta el ancho y la escala de la página a celulares y otras pantallas. -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Texto que aparece en la pestaña del navegador. -->
   <title>👽 El Alien Burlón</title>
+  <!-- Carga la fuente Bangers desde Google Fonts si hay conexión a internet. -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&display=swap">
+  <!-- Carga los estilos locales del proyecto. -->
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- Pantalla de bienvenida -->
+  <!-- Pantalla inicial: JavaScript la oculta después de validar el nombre. -->
   <div id="bienvenida">
+    <!-- Encabezado de bienvenida. -->
     <h2>🤫 ¡Escondí mi número y jamás lo encontrarás!</h2>
+    <!-- for conecta esta etiqueta con el campo que tiene id="inputNombre". -->
     <label for="inputNombre">👾 ¿Quién se atreve a buscarlo?</label>
+    <!-- Campo del nombre; maxlength limita su longitud y autofocus intenta enfocarlo al cargar. -->
     <input type="text" id="inputNombre" maxlength="15" autocomplete="off" autofocus>
+    <!-- JavaScript escucha este botón para empezar la partida. -->
     <button id="btnEntrar">🔥 ¡Yo me atrevo!</button>
+    <!-- JavaScript escribe aquí el aviso si el jugador intenta entrar sin nombre. -->
     <p id="avisoNombre"></p>
   </div>
+  <!-- Contenedor vacío donde JavaScript crea las partículas de la animación de bienvenida. -->
   <div id="polvo" aria-hidden="true"></div>
 
+  <!-- Pantalla del juego; inert impide usarla mientras se muestra la bienvenida. -->
   <div class="game-card" id="game-card" inert>
+    <!-- Barra superior con jugador y controles de ranking y cambio de jugador. -->
     <div class="barra">
+      <!-- JavaScript inserta aquí el nombre actual. -->
       <p id="jugador"></p>
+      <!-- Este id permite conectar el botón con el evento que abre el ranking. -->
       <button id="btnRanking">🏆 Ver ranking</button>
+      <!-- Este id permite volver a la bienvenida para elegir otro jugador. -->
       <button id="btnCambiar">👥 Cambiar jugador</button>
     </div>
+    <!-- Título principal del juego. -->
     <h1>👽 El Alien Burlón</h1>
+    <!-- Instrucción breve para el jugador. -->
     <p class="subtitle">🤫 Escondo un número del 1 al 100</p>
 
+    <!-- Agrupa el campo numérico y el botón para enviar el intento. -->
     <div class="controls">
+      <!-- type=number muestra un campo numérico; min y max indican el rango esperado. -->
       <input type="number" id="inputIntento" min="1" max="100" placeholder="👾 ?">
+      <!-- JavaScript escucha este botón para comparar el intento con el secreto. -->
       <button id="btnAdivinar">🛸 ¡Lanzar!</button>
     </div>
 
+    <!-- JavaScript coloca aquí saludos, avisos, pistas y el resultado. -->
     <p id="mensaje"></p>
 
-    <!-- Alien que aparece al ganar -->
+    <!-- El contenedor del dibujo aparece al ganar; aria-hidden lo excluye de lectores de pantalla. -->
     <div id="alien" aria-hidden="true">
       <!-- Platillo volador -->
+      <!-- SVG dibuja gráficos vectoriales; viewBox define el sistema de coordenadas del dibujo. -->
       <svg class="platillo" viewBox="0 0 200 110">
+        <!-- path dibuja la parte superior del platillo con instrucciones de trazado en d. -->
         <path d="M60 52 C60 10 140 10 140 52 Z" fill="#C7A8FF" />
+        <!-- Este path es un reflejo; fill=none deja solo el trazo visible. -->
         <path d="M74 44 C76 28 88 22 98 21" fill="none" stroke="#F4EEFF" stroke-width="6" stroke-linecap="round" />
+        <!-- ellipse dibuja óvalos: primero la sombra y luego el cuerpo del platillo. -->
         <ellipse cx="100" cy="82" rx="42" ry="14" fill="#A82566" />
         <ellipse cx="100" cy="64" rx="92" ry="24" fill="#FF4FA3" />
+        <!-- Estos círculos son las luces; CSS hace que su opacidad parpadee. -->
         <circle class="platillo-luz" cx="36" cy="64" r="8" fill="#7CFF4F" />
         <circle class="platillo-luz" cx="79" cy="73" r="8" fill="#7CFF4F" />
         <circle class="platillo-luz" cx="121" cy="73" r="8" fill="#7CFF4F" />
         <circle class="platillo-luz" cx="164" cy="64" r="8" fill="#7CFF4F" />
       </svg>
       <!-- Rayo que baja al alien -->
+      <!-- CSS anima este bloque para simular el haz de luz del platillo. -->
       <div class="rayo"></div>
       <!-- Alien -->
+      <!-- Segundo SVG: el viewBox sirve como plano para ubicar cada parte del cuerpo. -->
       <svg class="alien-dibujo" viewBox="0 0 200 240">
         <!-- Piernas -->
+        <!-- Cada path es una pierna; sus clases permiten animarlas por separado. -->
         <path class="alien-linea alien-pierna-izq" d="M85 195 V228 H70" />
         <path class="alien-linea alien-pierna-der" d="M115 195 V228 H130" />
         <!-- Brazos -->
+        <!-- Las clases alien-brazo-izq y alien-brazo-der hacen que los brazos se muevan. -->
         <path class="alien-linea alien-brazo-izq" d="M75 160 Q45 165 35 135" />
         <path class="alien-linea alien-brazo-der" d="M125 160 Q155 165 165 135" />
         <!-- Cuerpo -->
+        <!-- Óvalos superpuestos forman el cuerpo y la barriga del alien. -->
         <ellipse cx="100" cy="172" rx="32" ry="34" fill="#7CFF4F" />
         <ellipse cx="100" cy="178" rx="18" ry="20" fill="#C9FFB5" />
         <!-- Cabeza -->
+        <!-- Este grupo contiene la cabeza completa para poder moverla como una sola pieza. -->
         <g class="alien-cabeza">
+          <!-- Trazos y círculos que forman las antenas. -->
           <path class="alien-linea" d="M72 40 L58 14" />
           <path class="alien-linea" d="M128 40 L142 14" />
           <circle cx="58" cy="13" r="9" fill="#FF4FA3" />
           <circle cx="142" cy="13" r="9" fill="#FF4FA3" />
+          <!-- Este path traza el contorno verde de la cabeza. -->
           <path d="M100 28 C150 28 168 62 156 95 C146 124 122 144 100 144 C78 144 54 124 44 95 C32 62 50 28 100 28 Z" fill="#7CFF4F" />
           <!-- Ojo izquierdo -->
+          <!-- El ojo se compone de un óvalo oscuro y un brillo claro. -->
           <ellipse cx="74" cy="82" rx="17" ry="23" fill="#1B1035" />
           <circle cx="80" cy="73" r="6" fill="#F4EEFF" />
           <!-- Ojo derecho: abierto y cerrado -->
+          <!-- Este grupo representa el ojo abierto; CSS puede ocultarlo durante el guiño. -->
           <g class="alien-ojo-abierto">
             <ellipse cx="126" cy="82" rx="17" ry="23" fill="#1B1035" />
             <circle cx="132" cy="73" r="6" fill="#F4EEFF" />
           </g>
+          <!-- Este trazo parece un ojo cerrado y se muestra alternadamente para guiñar. -->
           <path class="alien-ojo-cerrado" d="M109 86 Q126 70 143 86" />
           <!-- Boca y lengua -->
+          <!-- La boca oscura y el óvalo rosa forman la expresión del alien. -->
           <path d="M80 114 H120 Q118 134 100 134 Q82 134 80 114 Z" fill="#1B1035" />
           <ellipse cx="104" cy="128" rx="9" ry="6" fill="#FF4FA3" />
         </g>
       </svg>
     </div>
+    <!-- JavaScript actualiza estos textos con los intentos de la partida. -->
     <p id="contador">Intentos: 0</p>
     <p id="historial">Historial: </p>
 
+    <!-- Empieza oculto; JavaScript lo muestra al acertar. -->
     <button id="btnReiniciar" style="display: none;">
       😜 ¡Otra ronda!
     </button>
   </div>
 
-  <!-- Panel con los mejores puntajes -->
+  <!-- Panel lateral del ranking; inert lo mantiene inactivo mientras está cerrado. -->
   <div id="panelRanking" inert>
+    <!-- Título del panel. -->
     <h2>🍀 No son genios, tuvieron suerte</h2>
+    <!-- La tabla conserva su encabezado; JavaScript genera las filas dentro del tbody. -->
     <table id="tablaRanking">
       <thead>
         <tr>
@@ -101,13 +145,18 @@
           <th>🚀 Lanzamientos</th>
         </tr>
       </thead>
+      <!-- Contenedor donde JavaScript inserta una fila por cada puntaje guardado. -->
       <tbody id="filasRanking"></tbody>
     </table>
+    <!-- Se muestra cuando localStorage todavía no contiene puntajes. -->
     <p id="rankingVacio">🦗 ¡Ni con suerte me ganan!</p>
+    <!-- JavaScript escucha este botón para cerrar el panel. -->
     <button id="btnCerrarRanking">👋 ¡Cerrar!</button>
   </div>
 
+  <!-- Se carga primero para que script.js pueda usar sus constantes de color. -->
   <script src="estilos.js"></script>
+  <!-- Contiene la lógica del juego y conecta los elementos HTML con sus eventos. -->
   <script src="script.js"></script>
 </body>
 </html>
